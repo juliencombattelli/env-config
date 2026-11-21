@@ -97,7 +97,7 @@ source $ZSH/oh-my-zsh.sh
 # Disable auto cd feature as I never use it anyway
 unsetopt autocd
 
-# Source any .sh and .zsh script fro env-config
+# Source any .sh and .zsh script from env-config
 for f in /$HOME/.config/env-config/files/scripts/*; do
     if [[ "$f" =~ ^.*\\.(z)?sh$ ]]; then
         source "$f"
