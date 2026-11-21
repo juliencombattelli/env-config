@@ -1,0 +1,18 @@
+# Source global definitions
+if [ -f /etc/bashrc ]; then
+    . /etc/bashrc
+fi
+
+# Move history file into a dedicated folder
+mkdir -p "$HOME/.local/state/bash"
+export HISTFILE="$HOME/.local/state/bash/history"
+if [ -f "$HOME/.bash_history" ] && [ ! -f "$HOME/.local/state/bash/history" ]; then
+    mv "$HOME/.bash_history" "$HOME/.local/state/bash/history"
+fi
+
+# Source any .sh and .bash script from env-config
+for f in "$HOME"/.config/env-config/files/scripts/*; do
+    if [[ "$f" =~ ^.*\.(ba)?sh$ ]]; then
+        source "$f"
+    fi
+done
