@@ -33,4 +33,7 @@ function ec_do_install {
     install_or_update plugin https://github.com/zsh-users/zsh-syntax-highlighting.git
     install_or_update plugin https://github.com/zsh-users/zsh-completions.git
     install_or_update plugin https://github.com/jirutka/zsh-shift-select.git
+
+    ec_log N "Creating oh-my-zsh completions directory."
+    mkdir -p "$HOME/.config/oh-my-zsh/completions"
 }

@@ -33,3 +33,7 @@ else
     EC_PKG_PROVIDER_dnf_PKG_PATTERN[wget]='^wget2-wget$'
 
 fi
+
+if command -v toolbox >/dev/null 2>&1; then
+    EC_ALL_PKGS+=(toolbox)
+fi
