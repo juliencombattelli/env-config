@@ -13,10 +13,10 @@ palette = 1=#C50F1F
 palette = 2=#13A10E
 # yellow
 palette = 3=#C19C00
-# blue
-palette = 4=#0037DA
-# magenta
-palette = 5=#881798
+# blue (modified, original: #0037DA)
+palette = 4=#1649E6
+# magenta (modified, original: #881798)
+palette = 5=#932BA3
 # cyan
 palette = 6=#3A96DD
 # white
