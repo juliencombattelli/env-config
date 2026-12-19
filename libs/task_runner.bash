@@ -164,8 +164,14 @@ function _ec_install_from_pkg_provider {
         ec_log E "No package provider set for distro '$EC_DISTRO'"
         return 1
     fi
+    local pkg_providers
+    if (( ${#EC_PKG_PROVIDERS[@]} != 0 )); then
+        pkg_providers+=("${EC_PKG_PROVIDERS[@]}") # Per-package override
+    else
+        pkg_providers+=("${EC_DISTRO_PKG_PROVIDERS[@]}")
+    fi
     local pkg_provider
-    for pkg_provider in "${EC_DISTRO_PKG_PROVIDERS[@]}"; do
+    for pkg_provider in "${pkg_providers[@]}"; do
         local pkg_pattern_ref="EC_PKG_PROVIDER_${pkg_provider}_PKG_PATTERN[$task]"
         local pkg_pattern="${!pkg_pattern_ref:-$task}"
         local pkg_pattern_whole="^$pkg_pattern$"
@@ -212,14 +218,15 @@ function _ec_execute_task {
         BASH_XTRACEFD=19
         set -x -euo pipefail
 
+        declare -rx D="${EC_DOWNLOADS_DIR}/$task"
+        declare -rx W="${EC_WORK_DIR}/$task"
+        declare -gax EC_PKG_PROVIDERS=()
+        mkdir -p "$W"
+        cd "$W" || exit
+
         # Source the task script
         # shellcheck disable=SC1090
         source "$script" || exit
-
-        declare -rx D="${EC_DOWNLOADS_DIR}/$task"
-        declare -rx W="${EC_WORK_DIR}/$task"
-        mkdir -p "$W"
-        cd "$W" || exit
 
         if [[ $(type -t ec_do_install) != function ]] || [[ -v EC_INSTALL_FROM_DISTRO_PKG_PROVIDER ]]; then
             _ec_install_from_pkg_provider "$task"

@@ -362,6 +362,8 @@ function ec_register_pkg_providers {
         ec_log D "Registering pkg provider '$provider'"
         declare -gA "EC_PKG_PROVIDER_${provider}_PKG_PATTERN"
         declare -gA "EC_PKG_PROVIDER_${provider}_FORCE_INSTALL"
+        # shellcheck disable=SC1090
+        source "$EC_ROOT_DIR/pkg_providers/$provider.bash"
     done
 }
 
@@ -369,8 +371,6 @@ function ec_setup_pkg_providers {
     local provider
     for provider in "${EC_DISTRO_PKG_PROVIDERS[@]}"; do
         ec_log D "Setting up pkg provider '$provider'"
-        # shellcheck disable=SC1090
-        source "$EC_ROOT_DIR/pkg_providers/$provider.bash"
         if [[ $(type -t "ec_${provider}_setup") == function ]]; then
             # TODO remove subshell?
             ( set -x; "ec_${provider}_setup" )

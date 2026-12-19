@@ -4,6 +4,7 @@ EC_PREREQ_PKGS+=(
     wget
     tar
     jq
+    flatpak
 )
 
 EC_ALL_PKGS+=(
